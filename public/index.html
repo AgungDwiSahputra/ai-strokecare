@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI StrokeCare — Asisten Kesehatan Virtual</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-wrapper">
+
+        <!-- ── Header ── -->
+        <div class="chat-header">
+            <div class="header-avatar">🩺</div>
+            <div class="header-info">
+                <div class="header-title">AI StrokeCare</div>
+                <div class="header-subtitle">Asisten Kesehatan Virtual · Stroke · Kesehatan Umum · Hewan Peliharaan</div>
+            </div>
+            <div class="server-status">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Mengecek...</span>
+            </div>
+        </div>
+
+        <!-- ── Messages ── -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-msg" id="welcomeMsg">
+                <div class="welcome-icon">🩺</div>
+                <h2>Halo! Saya AI StrokeCare</h2>
+                <p>Asisten kesehatan virtual Anda untuk edukasi seputar <strong>stroke</strong>, kesehatan umum, dan kesehatan hewan peliharaan. Tanyakan gejala, pencegahan, penanganan awal, atau rehabilitasi — saya siap membantu dengan informasi yang akurat dan empatik.</p>
+            </div>
+        </div>
+
+        <!-- ── Input area ── -->
+        <div class="chat-input-area">
+
+            <!-- File preview bar -->
+            <div class="attach-preview" id="attachPreview">
+                <span class="attach-preview-icon" id="attachIcon">📄</span>
+                <span class="attach-preview-name" id="attachName"></span>
+                <button type="button" class="attach-remove-btn" id="attachRemove" title="Hapus lampiran">✕</button>
+            </div>
+
+            <!-- Input row -->
+            <div class="input-row">
+
+                <!-- Attach button -->
+                <button class="attach-btn" title="Lampirkan file">
+                    📎
+                    <input type="file" id="fileInput" accept="image/*,audio/*,.pdf,.txt,.doc,.docx">
+                </button>
+
+                <!-- Text input -->
+                <div class="text-input-wrap">
+                    <textarea
+                        id="msgInput"
+                        class="msg-input"
+                        placeholder="Tanyakan seputar stroke, kesehatan, atau gejala... (Enter untuk kirim)"
+                        rows="1"
+                    ></textarea>
+                </div>
+
+                <!-- Send button -->
+                <button class="send-btn" id="sendBtn" title="Kirim pesan">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 21L23 12 2 3v7l15 2-15 2z"/>
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
