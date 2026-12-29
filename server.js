@@ -47,10 +47,8 @@ app.use(express.static("public")); // Serve static files from public folder
 
 // Initialize Gemini AI
 console.log(
-  "API KEY terbaca:",
-  process.env.GEMINI_API_KEY
-    ? process.env.GEMINI_API_KEY.slice(0, 20) + "..."
-    : "TIDAK ADA / KOSONG",
+  "API KEY:",
+  process.env.GEMINI_API_KEY ? "terbaca" : "TIDAK ADA / KOSONG",
 );
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -131,10 +129,6 @@ Panduan perilaku dan batasan:
         topK: 40,
       },
     });
-
-    console.log("Prompt:", prompt);
-    console.log("File:", file ? file.originalname : "Tidak ada");
-    console.log("Respons:", response.text);
 
     res.json({
       success: true,
